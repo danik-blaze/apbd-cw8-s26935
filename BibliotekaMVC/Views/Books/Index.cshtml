@@ -1,0 +1,42 @@
+@model List<BibliotekaMVC.Models.Book>
+@{
+    ViewData["Title"] = "Książki";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lista książek</h2>
+    <a asp-controller="Books" asp-action="Create" class="btn btn-primary">+ Dodaj książkę</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Brak książek w bibliotece.</div>
+}
+else
+{
+    <table class="table table-hover table-bordered">
+        <thead class="table-primary">
+            <tr>
+                <th>Tytuł</th>
+                <th>ISBN</th>
+                <th>Rok wydania</th>
+                <th>Autor</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td><strong>@book.Title</strong></td>
+                    <td><code>@book.Isbn</code></td>
+                    <td>@book.PublishedYear</td>
+                    <td>@book.Author?.FullName</td>
+                    <td>
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Szczegóły</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

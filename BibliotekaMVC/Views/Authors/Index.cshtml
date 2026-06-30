@@ -1,0 +1,28 @@
+@model List<BibliotekaMVC.Models.Author>
+@{
+    ViewData["Title"] = "Autorzy";
+}
+
+<h2>Lista autorów</h2>
+
+<table class="table table-hover mt-3">
+    <thead class="table-primary">
+        <tr>
+            <th>Imię i nazwisko</th>
+            <th>Liczba książek</th>
+            <th>Książki</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var author in Model)
+        {
+            <tr>
+                <td><strong>@author.FullName</strong></td>
+                <td>@author.Books.Count</td>
+                <td>
+                    @string.Join(", ", author.Books.Select(b => b.Title))
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

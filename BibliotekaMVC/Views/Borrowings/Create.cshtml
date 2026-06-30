@@ -1,0 +1,25 @@
+@model BibliotekaMVC.Models.CreateBorrowingViewModel
+@{
+    ViewData["Title"] = "Wypożycz książkę";
+}
+
+<h2>Wypożycz książkę</h2>
+
+<div class="alert alert-info">
+    Wypożyczasz: <strong>@Model.BookTitle</strong>
+</div>
+
+<form asp-action="Create" method="post" style="max-width: 500px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="BookId" />
+    <input type="hidden" asp-for="BookTitle" />
+
+    <div class="mb-3">
+        <label asp-for="BorrowerName" class="form-label">Imię i nazwisko wypożyczającego *</label>
+        <input asp-for="BorrowerName" class="form-control" />
+        <span asp-validation-for="BorrowerName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Wypożycz</button>
+    <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-secondary ms-2">Anuluj</a>
+</form>
